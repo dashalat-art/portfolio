@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дарья Патрушева — графический дизайнер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f7;--fg:#0c0b0b;--mute:#7e7e7e;--faint:#b9b9b9;--line:#d9d9d9;--accent:#7b00ff;--soft:#9f9f9f;
+--f:"Commissioner",system-ui,"Helvetica Neue",Arial,sans-serif;--pad:26px;
+--H1:clamp(44px,6.4vw,70px);--H2:max(13px,calc(var(--H1) / 2));--H3:13px;--T:13px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#f2f2f2;--mute:#8d8d8d;--faint:#4a4a4a;--line:#2b2b2b}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--fg:#f2f2f2;--mute:#8d8d8d;--faint:#4a4a4a;--line:#2b2b2b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--fg);font:500 12px/1.25 var(--f);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;left:-9999px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);align-items:start;padding:calc(var(--pad) + env(safe-area-inset-top,0px)) var(--pad) 0;mix-blend-mode:difference;color:#fff;pointer-events:none}
+header>*{pointer-events:auto}
+header nav{justify-self:end;display:flex;gap:12px}
+header nav{grid-column:4}
+#ht,#hc{justify-self:start}
+.nl{position:relative;display:inline-block}
+.nl:hover,.nl[aria-current]{text-decoration:underline;text-underline-offset:3px}
+/* layout */
+main{min-height:100vh;padding-top:calc(var(--pad) + 52px + env(safe-area-inset-top,0px))}
+.pad{padding-left:var(--pad);padding-right:var(--pad)}
+.H1{font-weight:500;font-size:var(--H1);line-height:.98;letter-spacing:-.04em;margin:0;hyphens:none;overflow-wrap:break-word;text-wrap:balance}
+.H2{font-weight:500;font-size:var(--H2);line-height:1.05;letter-spacing:-.02em;margin:0}
+.H3{font-weight:500;font-size:var(--H3);line-height:1.25;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0}
+.T{font-weight:300;font-size:var(--T);line-height:1.3;color:var(--soft)}
+.big{font-weight:500;font-size:13px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;margin:0}
+/* about */
+.hello{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;padding:0 var(--pad);margin:clamp(24px,6vw,84px) 0 clamp(40px,5.5vw,76px)}
+.hello h1{max-width:none}
+.hello p{margin:0;max-width:380px;hyphens:none;overflow-wrap:break-word;text-wrap:pretty}
+.portrait{margin:0 var(--pad);aspect-ratio:16/8.4;min-height:260px;position:relative;overflow:hidden;
+background:var(--img,none) center/cover,radial-gradient(ellipse at 62% 62%,#2b2b2b 0 9%,transparent 10%),radial-gradient(ellipse at 62% 80%,#8a8a8a 0 18%,transparent 19%),linear-gradient(180deg,#d4d4d4,#9a9a9a 60%,#5d5d5d);filter:grayscale(1)}
+.portrait span{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;mix-blend-mode:difference}
+.svc{margin-top:120px}
+.svc>.H3{display:block;padding:0 var(--pad) 14px}
+.s{display:grid;grid-template-columns:minmax(60px,15%) minmax(0,40%) 1fr;align-items:end;gap:0 12px;padding:0 0 18px;margin:0 var(--pad);height:112px;border-top:1px solid var(--line);position:relative;cursor:default;transition:border-color .2s}
+.s:last-of-type{border-bottom:1px solid var(--line)}
+.s .n{color:var(--faint);transition:color .2s}
+.s p{margin:0;max-width:280px;font-size:13px;line-height:1.3;color:var(--soft);font-weight:300;opacity:0;transform:translateY(4px);transition:.25s;grid-column:3;grid-row:1;justify-self:end;align-self:center}
+.s:hover,.s:focus-visible{border-top-color:var(--fg)}
+.s:hover .n{color:var(--fg)}
+.s:hover p,.s:focus-visible p{opacity:1;transform:none}
+.lists{display:grid;grid-template-columns:minmax(60px,15%) minmax(0,40%) 1fr;gap:0 12px;margin:84px var(--pad) 0;padding:0;font-size:13px;line-height:1.45}
+.lists .H3{margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists .sk{grid-column:2/4;max-width:360px}
+.lists .sk li+li{margin-top:8px}
+/* closing + footer */
+.close{text-align:center;padding:19vh var(--pad) 10vh}
+.close nav{margin-top:14px;display:flex;gap:14px;justify-content:center;font-size:13px;letter-spacing:.02em}
+footer{padding:0 var(--pad) var(--pad);display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;align-items:start}
+footer .nx{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+footer .H3{margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+footer .nx>div:first-child{grid-column:1;}
+footer .nxn{font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px;display:block}
+footer .nxs{font-size:13px;color:var(--faint);display:block;max-height:0;overflow:hidden;opacity:0;transition:.3s}
+footer .nx:hover .nxs{max-height:30px;opacity:1}
+.thumb{aspect-ratio:4/3;width:100%;max-width:236px;justify-self:center}
+footer ul{list-style:none;margin:0;padding:0;font-size:13px}
+footer li a{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid transparent}
+footer li a:hover{border-color:var(--fg)}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:64px}
+/* work */
+.intro{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 var(--pad);margin:clamp(16px,4vw,60px) 0 12vh}
+.intro .big{max-width:560px}
+.intro p{margin:0;max-width:360px;justify-self:start;margin-left:19%;font-size:13px;color:var(--soft);font-weight:300;line-height:1.35}
+.row{display:grid;grid-template-columns:minmax(40px,8.5%) minmax(0,24%) minmax(0,1fr) auto;gap:0 12px;align-items:end;min-height:52px;padding:8px 0 7px;margin:0 var(--pad);border-bottom:1px solid var(--line);transition:border-color .3s;position:relative}
+.row .n{font-size:12px;line-height:1.2;color:var(--faint)}
+.row .t,.row .s2,.row .g{display:block;overflow:hidden;padding:.12em 0;margin:-.12em 0;line-height:1.2}
+.row .t,.row .s2{font-size:18px;letter-spacing:-.01em}
+.row .s2{color:var(--faint)}
+.row .t{position:relative}
+.row .t>span{display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row .t>span+span{position:absolute;left:0;right:0;top:.12em;transform:translateY(115%)}
+.row .s2>span,.row .g>span{display:block;white-space:nowrap;opacity:0;transform:translateY(115%);transition:transform .55s cubic-bezier(.2,.7,.2,1) .14s,opacity .4s ease .14s}
+.row .g{justify-self:end;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+@media (hover:hover){
+ .row:hover,.row:focus-visible{border-bottom-color:var(--fg)}
+ .row:hover .t>span:first-child,.row:focus-visible .t>span:first-child{transform:translateY(-115%)}
+ .row:hover .t>span+span,.row:focus-visible .t>span+span{transform:none}
+ .row:hover .s2>span,.row:hover .g>span,.row:focus-visible .s2>span,.row:focus-visible .g>span{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+}
+.pv{--pvw:clamp(200px,calc(60vw - 525px),428px);position:fixed;left:0;top:0;width:var(--pvw);aspect-ratio:3/2;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s ease;will-change:transform}
+.pv.sm{--pvw:min(21vw,300px)}
+.pv.on{opacity:1}
+.pi{position:absolute;inset:0;display:flex;align-items:end;padding:10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+/* home */
+.hm-brochure{margin:0 var(--pad) 12vh;overflow:hidden}
+.hm-brochure img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;object-position:center;background:#eee}
+@media (max-width:760px){.hm-brochure{margin-bottom:8vh}.hm-brochure img{max-height:72vh}}
+.hm-card{display:block;width:20.8vw;min-width:200px;margin:0 0 0 auto}
+.hm-thumb{display:block;position:relative;aspect-ratio:3/2;overflow:hidden}
+.hm-cc{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:13px}
+.hm-num{display:inline-block;overflow:hidden;height:1.25em;vertical-align:top}
+.hm-num>span{display:block;animation:numIn .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes numIn{from{transform:translateY(100%)}to{transform:none}}
+/* first screen: card at the top right, statement at the bottom left, the first project peeks in below */
+.hm-top{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:calc(97vh - var(--pad) - 52px);min-height:calc(97svh - var(--pad) - 52px);padding:0 var(--pad) 22vh}
+.hm-lead{margin:0;max-width:62%;font-weight:500;font-size:clamp(28px,3.1vw,60px);line-height:1.02;letter-spacing:-.035em;hyphens:none;text-wrap:balance}
+.hm-lead span{color:var(--soft)}
+.hm-feed{position:relative}
+.pj{position:sticky;top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:end;align-items:end;column-gap:16px;row-gap:10px;height:100vh;height:100svh;padding:0 var(--pad) 5vh;color:#fff;overflow:hidden}
+.pj-n{grid-row:1;grid-column:1/-1;font-size:12px;opacity:.7}
+.pj-t{grid-row:2;grid-column:1;font-size:clamp(28px,2.9vw,56px);line-height:1;letter-spacing:-.03em;font-weight:500}
+.pj-g{grid-row:3;grid-column:2;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.pj-c{grid-row:3;grid-column:1;font-size:13px;font-weight:300;line-height:1.3;opacity:.7}
+/* case */
+.hero{margin:0 var(--pad);aspect-ratio:16/9;min-height:300px;position:relative;display:grid;place-items:center;color:#fff}
+.hero .ph{width:min(22%,230px);aspect-ratio:9/18.5;border-radius:26px;background:rgba(10,10,20,.78);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-24deg);display:grid;place-items:center;font-size:18px;letter-spacing:-.02em}
+.ttl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 var(--pad);margin:28px 0 10vh}
+.ttl h1{margin:0;font-size:13px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+.ttl p{margin:0;max-width:300px;font-size:13px;line-height:1.35;color:var(--soft);font-weight:300;justify-self:start;margin-left:19%}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--pad);padding:0 var(--pad)}
+.blk{border-radius:2px}
+.cap{font-size:13px;line-height:1.35;color:var(--soft);font-weight:300;max-width:280px}
+.strip{display:flex;gap:var(--pad);overflow-x:auto;padding:0 var(--pad) 8px;margin:var(--pad) 0 14vh;scroll-snap-type:x proximity}
+.strip .d{flex:0 0 clamp(150px,18vw,260px);aspect-ratio:9/18;border-radius:22px;scroll-snap-align:start}
+.info{position:fixed;inset:0 0 auto;z-index:48;background:var(--bg);padding:calc(var(--pad) + 36px + env(safe-area-inset-top,0px)) var(--pad) 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-bottom:1px solid var(--line);transform:translateY(-102%);transition:transform .35s cubic-bezier(.2,.7,.2,1);font-size:13px;line-height:1.4}
+.info[data-open]{transform:none}
+.info h5{margin:0 0 6px;font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.info p{margin:0;max-width:300px}
+.cr{color:var(--faint)}
+.info .cr{margin-top:8px}
+@media (max-width:760px){
+ .s,.row{grid-template-columns:30px 1fr auto}
+ .s p{grid-column:2/4;grid-row:2;justify-self:stretch;margin:0;opacity:1;transform:none;max-width:none}
+ .s{height:auto;min-height:64px;padding-top:14px;padding-bottom:14px}
+ .row .s2{display:none}.row{grid-template-columns:30px 1fr auto}.row .g>span{opacity:1;transform:none}.row .t>span+span{display:none}
+ .intro,.ttl,.hello{grid-template-columns:1fr}.intro p,.ttl p{margin-left:0}.hello p{margin:24px 0 0}
+ footer{grid-template-columns:1fr 1fr}footer .nx{grid-column:1/-1}
+ .lists{gap:28px}.pv{display:none}.info{grid-template-columns:1fr 1fr}
+ .grid>*{grid-column:1/-1!important}.hero .ph{width:40%}
+}
+@media (max-width:760px){
+ .hm-card{width:56vw}
+ .hm-lead{max-width:none}
+}
+@media (max-width:760px){
+ :root{--H1:clamp(30px,9vw,44px)}
+ header{grid-template-columns:auto 1fr auto;column-gap:16px;padding-top:calc(var(--pad) - 6px + env(safe-area-inset-top,0px))}
+ header nav{grid-column:3;gap:16px}
+ #ht{display:none}
+ #hc{grid-column:2;justify-self:center}
+ .nl,#hc button,header>a{padding:6px 0}
+ main{padding-top:calc(var(--pad) + 44px + env(safe-area-inset-top,0px))}
+ body{font-size:13px}
+ .hello{margin:12px 0 32px}
+ .hello h1{max-width:none}
+ .hello p{max-width:none}
+ .portrait{aspect-ratio:4/5;min-height:0}
+ .svc{margin-top:72px}
+ .lists{margin-top:56px;font-size:13px;grid-template-columns:1fr;gap:36px 0}
+ .lists .sk{grid-column:auto;max-width:none}
+ .row .n,.row .g,.info h5,.close nav,.cap{font-size:13px}
+ .s p{font-size:13px;line-height:1.35;margin-top:6px}
+ .intro{margin-top:12px}
+ .close{padding:96px var(--pad) 72px}
+ footer ul{font-size:14px}
+ footer li a{padding:6px 0}
+ .thumb{max-width:none}
+ .legal{margin-top:40px;font-size:12px}
+ .row{min-height:56px}
+ .ttl{margin:20px 0 56px}
+ .ttl p{font-size:14px;max-width:none}
+ .hero{aspect-ratio:4/5;min-height:0}
+ .strip .d{flex-basis:62vw}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.hm-num>span{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#/" aria-label="Дарья Патрушева, главная">ДП</a>
+  <span id="ht"></span>
+  <div id="hc"></div>
+  <nav id="nav" aria-label="Main">
+    <a class="nl" href="#/" data-k="home">Домой</a>
+    <a class="nl" href="#/work" data-k="work">Работы</a>
+    <a class="nl" href="#/about" data-k="about">Обо мне</a>
+  </nav>
+</header>
+<main id="app"></main>
+<div class="pv" id="pv" aria-hidden="true"></div>
+
+<script>
+/* ---------- content (replace placeholders with the real thing) ---------- */
+var P=[
+ {id:'maytoni-interior',t:'Верстка каталога Maytoni Interior',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#e8201c','#ff7a45']},
+ {id:'freya-presentation',t:'Презентация Freya',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ DIGITAL ]',c:['#3a3f46','#9aa3ad']},
+ {id:'maytoni-brochures',t:'Системы брошюр Maytoni Group',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#5b8fd6','#c7d9f2']},
+ {id:'voltega-catalog',t:'Верстка каталога Voltega',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#f05537','#ffb199']},
+ {id:'xmas-toy-3d',t:'3D модель елочной игрушки',s:'© Daria Patrusheva | 2026',g:'[ 3D ]',c:['#00d632','#0b3d1c']},
+ {id:'sport-club-identity',t:'Фирменный стиль спорт клуба',s:'© Алёна Берегова | design by Daria Patrusheva | 2025',g:'[ BASE ]',c:['#c9b79c','#6f5f4a']},
+ {id:'voltum-catalog',t:'Каталог Voltum',s:'© Voltum | design by Daria Patrusheva | 2025',g:'[ PRINT ]',c:['#4285f4','#aecbfa']},
+ {id:'yohana',t:'Yohana',s:'A Helping Hand',g:'Website',c:['#ffb4a2','#e5989b']},
+ {id:'motortrend',t:'Motortrend',s:'All the Vroom',g:'Website',c:['#d62828','#1d1d1d']},
+ {id:'riot-games',t:'Riot Games',s:'Coming Soon',g:'Identity',c:['#e63946','#222']},
+ {id:'mlb-the-show',t:'MLB The Show',s:'Coming Soon',g:'Identity',c:['#1d3a8a','#8aa4e8']},
+ {id:'gran-turismo-7',t:'Gran Turismo 7',s:'Coming Soon',g:'Identity',c:['#2a2a2a','#7d7d7d']}
+];
+var SVC=[
+ /* [title, description, [color1,color2], image URL (optional, e.g. 'img/vision.jpg')] */
+ ['Каталоги и многостраничная верстка','Разработка и верстка продуктовых каталогов, работа с большими объемами контента, дизайн-системы и визуальная иерархия.',['#1f3a5f','#6fa8dc'],''],
+ ['Брошюры и полиграфический дизайн','Брошюры, буклеты, листовки, рекламные материалы и другая печатная продукция.',['#5b2a86','#e07bd1'],''],
+ ['Презентации и визуальные коммуникации','Разработка презентаций, оформление сложной информации, корпоративные и коммерческие материалы.',['#e8201c','#ff7a45'],''],
+ ['AI и автоматизация дизайна','Использование AI-инструментов в дизайне, разработка скриптов, автоматизация рутинных процессов и оптимизация верстки.',['#0b6b4f','#7be0a8'],''],
+ ['Промышленный и предметный дизайн','Концепции предметов, 3D-моделирование, разработка формы, прототипирование и визуализация продуктов.',['#c9b79c','#6f5f4a'],'']
+];
+var CLIENTS=['Metro C&amp;C','Maytoni','Lightstar','Росагро','Nectarin','Росстат'];
+var SKILLS=['Adobe: InDesign, Illustrator, Photoshop, Acrobat PRO, Premier','Figma, Tilda, Chat GPT, Claud, Gemini, Nano Banano','Autodesk — в процессе изучения'];
+/* how many projects the home page scroll shows */
+var HOME_FEED=3;
+var grad=function(c,a){return 'linear-gradient('+(a||135)+'deg,'+c[0]+','+c[1]+')'};
+var $=function(s,r){return (r||document).querySelector(s)};
+var two=function(n){return (n<10?'0':'')+n};
+/* glue short Russian prepositions/conjunctions (and dashes) to the next word with a non-breaking space */
+var NBW='а|в|во|и|к|ко|о|об|от|на|не|ни|но|да|за|из|до|по|со|с|у|я|же|бы|ли|для|над|под|при|про|без|или|что|как';
+var NBR=new RegExp('(^|[\\s\\u00A0([«"])('+NBW+')\\s+','gi');
+var NB=function(s){var f=function(t){return t.replace(NBR,'$1$2\u00A0')};return f(f(s)).replace(/\s+—/g,'\u00A0—')};
+
+/* ---------- shared pieces ---------- */
+function footer(next){
+  var n=next||P[0];
+  return '<footer><div class="nx"><div><div class="H3">Следующая</div><a href="#/work/'+n.id+'" class="nxn">'+n.t+'</a><span class="nxs">'+n.s+'</span></div>'+
+  '<a href="#/work/'+n.id+'" class="thumb" aria-label="Next project: '+n.t+'" style="background:'+grad(n.c)+'"></a></div>'+
+  '<div><h5 class="H3">Меню</h5><ul><li><a href="#/">Домой</a></li><li><a href="#/work">Работы</a></li><li><a href="#/about">Обо мне</a></li></ul></div>'+
+  '<div><h5 class="H3">Контакты</h5><ul><li><a href="https://t.me/Dashalat_art" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:Dasha.latysheva.01@mail.ru">Email</a></li></ul></div>'+
+  '<div class="legal"><span>Дарья Патрушева</span><a href="#/work">мои работы</a><span>2025 — 2027</span></div></footer>';
+}
+function closing(h,links){
+  return '<section class="close"><h2 class="big">'+h+'</h2><nav>'+links+'</nav></section>';
+}
+
+/* ---------- views ---------- */
+function about(){
+  var s=SVC.map(function(v,i){return '<div class="s" tabindex="0" data-s="'+i+'"><span class="n H3">'+two(i+1)+'</span><h2 class="H2">'+NB(v[0])+'</h2><p>'+NB(v[1])+'</p></div>'}).join('');
+  var li=function(a){return a.map(function(x){return '<li>'+NB(x)+'</li>'}).join('')};
+  return '<section class="hello"><h1 class="H1" lang="ru">'+NB('Старший графический дизайнер')+'</h1><p class="T" lang="ru">'+NB('Разрабатываю визуальные решения для печатных и цифровых проектов. Специализируюсь на верстке каталогов, полиграфии и презентациях, сочетая функциональность, выразительную типографику и внимание к деталям.')+'</p></section>'+
+  '<div class="portrait" role="img" aria-label="Портрет Дарьи Патрушевой"><span>[&nbsp;место для портрета&nbsp;]</span></div>'+
+  '<section class="svc"><span class="H3">Темы</span>'+s+'</section>'+
+  '<div class="lists"><div><h4 class="H3">Клиенты</h4><ul>'+li(CLIENTS)+'</ul></div><div class="sk"><h4 class="H3">Навыки</h4><ul>'+li(SKILLS)+'</ul></div></div>'+
+  closing('Открыта для сотрудничества','<a href="mailto:Dasha.latysheva.01@mail.ru">[&nbsp;поработаем?&nbsp;]</a>')+footer();
+}
+function home(){
+  var feed=P.slice(0,HOME_FEED).map(function(p,i){return '<a class="pj" href="#/work/'+p.id+'" style="background:'+(p.img?'center/cover url('+p.img+')':grad(p.c,150))+'"><span class="pj-n">'+two(i+1)+'</span><span class="pj-t">'+NB(p.t)+'</span><span class="pj-c">'+p.s+'</span><span class="pj-g">'+p.g+'</span></a>'}).join('');
+  return '<section class="hm-top"><a class="hm-card" href="#/work" aria-label="Мои работы"><span class="hm-thumb" id="hmThumb"></span><span class="hm-cc"><span>Мои работы</span><span class="H3">[&nbsp;<span class="hm-num" id="hmNum"><span>01</span></span>&nbsp;]</span></span></a>'+
+  '<h1 class="hm-lead" lang="ru">'+NB('Старший графический дизайнер,')+' <span>'+NB('разрабатываю визуальные решения для печатных и цифровых проектов')+'</span></h1></section>'+
+  '<section class="hm-brochure" aria-label="Брошюра"><img src="https://drive.google.com/uc?export=view&amp;id=1FUguvv5syG7QLQGY0vwwd9Y3v7N5Apx1" alt="Обложка брошюры" loading="eager"></section>'+
+  '<section class="hm-feed" aria-label="Работы">'+feed+'</section>'+
+  closing('Открыта для сотрудничества','<a href="#/work">Работы</a><a href="#/about">Обо мне</a>')+footer();
+}
+function work(){
+  var rows=P.map(function(p,i){var t=NB(p.t);return '<a class="row" href="#/work/'+p.id+'" data-i="'+i+'"><span class="n">'+two(i+1)+'</span><span class="t"><span>'+t+'</span><span aria-hidden="true">'+t+'</span></span><span class="s2"><span>'+p.s+'</span></span><span class="g"><span>'+p.g+'</span></span></a>'}).join('');
+  return '<section class="intro"><h1 class="big" lang="ru">'+NB('Руковожу дизайн-процессами и создаю визуальные решения, объединяя графический дизайн, полиграфию и автоматизацию.')+'</h1><p lang="ru">'+NB('Подборка проектов, демонстрирующих мой подход к графическому дизайну, полиграфии и визуальным коммуникациям — от разработки многостраничных каталогов и презентаций до автоматизации дизайн-процессов и создания предметных концепций.')+'</p></section>'+
+  '<section aria-label="Projects" id="rows">'+rows+'</section>'+
+  closing('Открыта для сотрудничества','<a href="#/about">Обо мне</a>')+footer();
+}
+function item(p,i){
+  var a=P[(i+1)%P.length];
+  var tile=function(span,ar,c,x){return '<div class="blk" style="grid-column:'+span+';aspect-ratio:'+ar+';background:'+grad(c,x||160)+'"></div>'};
+  var phones=[0,1,2,3,4,5].map(function(k){return '<div class="d" style="background:'+grad(k%2?[p.c[1],p.c[0]]:p.c,150+k*20)+'"></div>'}).join('');
+  return '<div class="hero" style="background:'+grad(p.c,140)+'"><div class="ph">'+p.t+'</div></div>'+
+  '<section class="ttl"><h1>'+p.t+'</h1><p><span class="cr">'+p.s+'</span><br>Project description goes here — a short paragraph on the brief, the role and the outcome.</p></section>'+
+  '<section class="grid">'+
+   '<p class="cap" style="grid-column:1/4;align-self:end">Caption for the first block. Explain the idea in a sentence or two.</p>'+tile('4/13','16/9',p.c)+
+   tile('1/8','4/3',[p.c[1],p.c[0]],200)+'<p class="cap" style="grid-column:8/11;align-self:start">Second caption, aligned to the grid.</p>'+
+   tile('1/13','21/9',p.c,120)+
+  '</section>'+
+  '<div class="strip" tabindex="0" aria-label="Screens">'+phones+'</div>'+
+  footer(a);
+}
+function info(p){
+  var m=/^©\s*([^|]+?)\s*(?:\||$)/.exec(p.s),client=m?m[1]:p.t;
+  var y=/(\d{4})\s*$/.exec(p.s),year=y?y[1]:'2025';
+  var tag=String(p.g).replace(/[\[\]]/g,'').trim();
+  return '<div class="info" id="info"><div><h5>Клиент</h5><p>'+client+'</p></div><div><h5>Услуги</h5><p>'+tag+', креативное направление</p></div><div><h5>Год</h5><p>'+year+'</p></div><div><h5>О проекте</h5><p>Здесь будет описание проекта.</p><p class="cr">'+p.s+'</p></div></div>';
+}
+
+/* ---------- router ---------- */
+var app=$('#app'),hc=$('#hc'),pv=$('#pv'),prevEl;
+function route(){
+  clearInterval(cardT);
+  var h=(location.hash||'#/').replace(/^#\/?/,'').split('/');
+  var k=h[0]||'home',html='',title='Дарья Патрушева',mid='';
+  document.querySelectorAll('#nav .nl').forEach(function(a){a.toggleAttribute('aria-current',a.dataset.k===k)});
+  if(k==='home'){html=home();title='Дарья Патрушева — графический дизайнер'}
+  else if(k==='about'){html=about();title='Обо мне — Дарья Патрушева'}
+  else if(k==='work'&&h[1]){
+    var i=P.findIndex(function(x){return x.id===h[1]});
+    if(i<0){location.hash='#/work';return}
+    var p=P[i];html=item(p,i)+info(p);title=p.t+' — Дарья Патрушева';
+    mid='[\u00A0'+p.t+'\u00A0]';
+  } else {html=work();title='Работы — Дарья Патрушева'}
+  app.innerHTML=html;document.title=title;window.scrollTo(0,0);
+  $('#ht').textContent=mid;
+  hc.innerHTML=mid?'<button id="it" aria-expanded="false" aria-controls="info">Информация +</button>':'';
+  var it=$('#it');
+  if(it)it.onclick=function(){var f=$('#info'),o=f.toggleAttribute('data-open');it.setAttribute('aria-expanded',o);it.textContent='Информация '+(o?'\u2212':'+')};
+  resetPv();bindRows();
+  if(k==='home')startCard();
+}
+var cx=0,cy=0,pon=false,pmode='work',cur=null,hideT=0,lastT=0,cardT=0;
+/* small "Мои работы" card: images change by themselves with the same top-down wipe */
+function startCard(){
+  var box=$('#hmThumb');if(!box)return;
+  var num=$('#hmNum');
+  var i=0;
+  var show=function(){
+    var k=i%P.length,p=P[k];i++;
+    if(num){var sp=document.createElement('span');sp.textContent=two(k+1);num.innerHTML='';num.appendChild(sp)}
+    var L=document.createElement('span');L.className='pi';
+    L.style.background=p.img?'center/cover url('+p.img+')':grad(p.c,150);
+    L.style.clipPath='inset(0 0 100% 0)';
+    box.appendChild(L);void L.offsetWidth;
+    L.style.transition=reduce?'none':'clip-path .8s cubic-bezier(.22,.8,.2,1)';
+    L.style.clipPath='inset(0 0 0 0)';
+    setTimeout(function(){var n;while((n=L.previousSibling))box.removeChild(n)},900);
+  };
+  show();cardT=setInterval(show,2400);
+}
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var canHover=matchMedia('(hover:hover)').matches;
+var PAD=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad'))||26;
+/* one shared floating image: it glides from row to row, every new image wipes in over the previous one */
+function place(snap,dt){
+  if(!cur)return;
+  var w=pv.offsetWidth,h=pv.offsetHeight,r=cur.getBoundingClientRect();
+  var tx=pmode==='work'?innerWidth*.925-PAD-w:innerWidth*.66-w/2, ty=r.top+r.height/2-h/2;
+  if(snap||reduce){cx=tx;cy=ty}else{var k=1-Math.exp(-dt/120);cx+=(tx-cx)*k;cy+=(ty-cy)*k}
+  pv.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
+}
+function frame(t){var dt=Math.min(64,t-lastT||16);lastT=t;if(pon)place(false,dt);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function showPv(el,c,label,img,mode){
+  clearTimeout(hideT);
+  var first=!pon;
+  cur=el;pmode=mode;
+  pv.classList.toggle('sm',mode==='about');
+  if(first)pv.innerHTML='';
+  var L=document.createElement('div');L.className='pi';
+  L.style.background=img?'center/cover url('+img+')':grad(c,150);
+  if(!img)L.textContent=label;
+  L.style.clipPath='inset(0 0 100% 0)';
+  pv.appendChild(L);
+  if(first)place(true,0);
+  pon=true;pv.classList.add('on');
+  void L.offsetWidth;
+  L.style.transition=reduce?'none':'clip-path .75s cubic-bezier(.22,.8,.2,1)';
+  L.style.clipPath='inset(0 0 0 0)';
+  setTimeout(function(){var n;while((n=L.previousSibling))pv.removeChild(n)},850);
+}
+function hidePv(){
+  clearTimeout(hideT);
+  hideT=setTimeout(function(){pv.classList.remove('on');pon=false;cur=null;setTimeout(function(){if(!pon)pv.innerHTML=''},450)},120);
+}
+function resetPv(){clearTimeout(hideT);pv.classList.remove('on');pon=false;cur=null;pv.innerHTML=''}
+function bindRows(){
+  if(!canHover)return;
+  var wire=function(r,get,mode){
+    var on=function(){var d=get(r);showPv(r,d.c,d.t,d.img,mode)};
+    r.addEventListener('mouseenter',on);
+    r.addEventListener('mouseleave',hidePv);
+    r.addEventListener('focus',function(){if(r.matches(':focus-visible'))on()});
+    r.addEventListener('blur',hidePv);
+  };
+  document.querySelectorAll('.row').forEach(function(r){wire(r,function(r){var p=P[r.dataset.i];return{c:p.c,t:NB(p.t),img:p.img}},'work')});
+  document.querySelectorAll('.s').forEach(function(r){wire(r,function(r){var v=SVC[r.dataset.s];return{c:v[2],t:v[0],img:v[3]}},'about')});
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
