@@ -99,9 +99,6 @@ footer li a:hover{border-color:var(--fg)}
 .pv.on{opacity:1}
 .pi{position:absolute;inset:0;display:flex;align-items:end;padding:10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
 /* home */
-.hm-brochure{margin:0 var(--pad) 12vh;overflow:hidden}
-.hm-brochure img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;object-position:center;background:#eee}
-@media (max-width:760px){.hm-brochure{margin-bottom:8vh}.hm-brochure img{max-height:72vh}}
 .hm-card{display:block;width:20.8vw;min-width:200px;margin:0 0 0 auto}
 .hm-thumb{display:block;position:relative;aspect-ratio:3/2;overflow:hidden}
 .hm-cc{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:13px}
@@ -259,7 +256,6 @@ function home(){
   var feed=P.slice(0,HOME_FEED).map(function(p,i){return '<a class="pj" href="#/work/'+p.id+'" style="background:'+(p.img?'center/cover url('+p.img+')':grad(p.c,150))+'"><span class="pj-n">'+two(i+1)+'</span><span class="pj-t">'+NB(p.t)+'</span><span class="pj-c">'+p.s+'</span><span class="pj-g">'+p.g+'</span></a>'}).join('');
   return '<section class="hm-top"><a class="hm-card" href="#/work" aria-label="Мои работы"><span class="hm-thumb" id="hmThumb"></span><span class="hm-cc"><span>Мои работы</span><span class="H3">[&nbsp;<span class="hm-num" id="hmNum"><span>01</span></span>&nbsp;]</span></span></a>'+
   '<h1 class="hm-lead" lang="ru">'+NB('Старший графический дизайнер,')+' <span>'+NB('разрабатываю визуальные решения для печатных и цифровых проектов')+'</span></h1></section>'+
-  '<section class="hm-brochure" aria-label="Брошюра"><img src="https://drive.google.com/uc?export=view&amp;id=1FUguvv5syG7QLQGY0vwwd9Y3v7N5Apx1" alt="Обложка брошюры" loading="eager"></section>'+
   '<section class="hm-feed" aria-label="Работы">'+feed+'</section>'+
   closing('Открыта для сотрудничества','<a href="#/work">Работы</a><a href="#/about">Обо мне</a>')+footer();
 }
