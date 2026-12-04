@@ -115,6 +115,8 @@ footer li a:hover{border-color:var(--fg)}
 .pj-t{grid-row:2;grid-column:1;font-size:clamp(28px,2.9vw,56px);line-height:1;letter-spacing:-.03em;font-weight:500}
 .pj-g{grid-row:3;grid-column:2;font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .pj-c{grid-row:3;grid-column:1;font-size:13px;font-weight:300;line-height:1.3;opacity:.7}
+.pj>*{position:relative;z-index:1}
+.pj.img::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 58%);pointer-events:none}
 /* case */
 .hero{margin:0 var(--pad);aspect-ratio:16/9;min-height:300px;position:relative;display:grid;place-items:center;color:#fff}
 .hero .ph{width:min(22%,230px);aspect-ratio:9/18.5;border-radius:26px;background:rgba(10,10,20,.78);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-24deg);display:grid;place-items:center;font-size:18px;letter-spacing:-.02em}
@@ -195,10 +197,11 @@ footer li a:hover{border-color:var(--fg)}
 
 <script>
 /* ---------- content (replace placeholders with the real thing) ---------- */
+/* img: optional photo for a project, e.g. img:'brochure_cover.jpg' (file next to index.html) */
 var P=[
  {id:'maytoni-interior',t:'Верстка каталога Maytoni Interior',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#e8201c','#ff7a45']},
  {id:'freya-presentation',t:'Презентация Freya',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ DIGITAL ]',c:['#3a3f46','#9aa3ad']},
- {id:'maytoni-brochures',t:'Системы брошюр Maytoni Group',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#5b8fd6','#c7d9f2']},
+ {id:'maytoni-brochures',t:'Системы брошюр Maytoni Group',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#5b8fd6','#c7d9f2'],img:'brochure_cover.jpg'},
  {id:'voltega-catalog',t:'Верстка каталога Voltega',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#f05537','#ffb199']},
  {id:'xmas-toy-3d',t:'3D модель елочной игрушки',s:'© Daria Patrusheva | 2026',g:'[ 3D ]',c:['#00d632','#0b3d1c']},
  {id:'sport-club-identity',t:'Фирменный стиль спорт клуба',s:'© Алёна Берегова | design by Daria Patrusheva | 2025',g:'[ BASE ]',c:['#c9b79c','#6f5f4a']},
@@ -253,7 +256,7 @@ function about(){
   closing('Открыта для сотрудничества','<a href="mailto:Dasha.latysheva.01@mail.ru">[&nbsp;поработаем?&nbsp;]</a>')+footer();
 }
 function home(){
-  var feed=P.slice(0,HOME_FEED).map(function(p,i){return '<a class="pj" href="#/work/'+p.id+'" style="background:'+(p.img?'center/cover url('+p.img+')':grad(p.c,150))+'"><span class="pj-n">'+two(i+1)+'</span><span class="pj-t">'+NB(p.t)+'</span><span class="pj-c">'+p.s+'</span><span class="pj-g">'+p.g+'</span></a>'}).join('');
+  var feed=P.slice(0,HOME_FEED).map(function(p,i){return '<a class="pj'+(p.img?' img':'')+'" href="#/work/'+p.id+'" style="background:'+(p.img?'center/cover url('+p.img+')':grad(p.c,150))+'"><span class="pj-n">'+two(i+1)+'</span><span class="pj-t">'+NB(p.t)+'</span><span class="pj-c">'+p.s+'</span><span class="pj-g">'+p.g+'</span></a>'}).join('');
   return '<section class="hm-top"><a class="hm-card" href="#/work" aria-label="Мои работы"><span class="hm-thumb" id="hmThumb"></span><span class="hm-cc"><span>Мои работы</span><span class="H3">[&nbsp;<span class="hm-num" id="hmNum"><span>01</span></span>&nbsp;]</span></span></a>'+
   '<h1 class="hm-lead" lang="ru">'+NB('Старший графический дизайнер,')+' <span>'+NB('разрабатываю визуальные решения для печатных и цифровых проектов')+'</span></h1></section>'+
   '<section class="hm-feed" aria-label="Работы">'+feed+'</section>'+
