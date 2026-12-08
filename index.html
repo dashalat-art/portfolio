@@ -45,20 +45,10 @@ main{min-height:100vh;padding-top:calc(var(--pad) + 52px + env(safe-area-inset-t
 .portrait{margin:0 var(--pad);aspect-ratio:16/8.4;min-height:260px;position:relative;overflow:hidden;
 background:var(--img,none) center/cover,radial-gradient(ellipse at 62% 62%,#2b2b2b 0 9%,transparent 10%),radial-gradient(ellipse at 62% 80%,#8a8a8a 0 18%,transparent 19%),linear-gradient(180deg,#d4d4d4,#9a9a9a 60%,#5d5d5d);filter:grayscale(1)}
 .portrait span{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;mix-blend-mode:difference}
-.svc{margin-top:120px}
-.svc>.H3{display:block;padding:0 var(--pad) 14px}
-.s{display:grid;grid-template-columns:minmax(60px,15%) minmax(0,40%) 1fr;align-items:end;gap:0 12px;padding:0 0 18px;margin:0 var(--pad);height:112px;border-top:1px solid var(--line);position:relative;cursor:default;transition:border-color .2s}
-.s:last-of-type{border-bottom:1px solid var(--line)}
-.s .n{color:var(--faint);transition:color .2s}
-.s p{margin:0;max-width:280px;font-size:13px;line-height:1.3;color:var(--soft);font-weight:300;opacity:0;transform:translateY(4px);transition:.25s;grid-column:3;grid-row:1;justify-self:end;align-self:center}
-.s:hover,.s:focus-visible{border-top-color:var(--fg)}
-.s:hover .n{color:var(--fg)}
-.s:hover p,.s:focus-visible p{opacity:1;transform:none}
+.portrait+.intro{margin-top:120px}
 .lists{display:grid;grid-template-columns:minmax(60px,15%) minmax(0,40%) 1fr;gap:0 12px;margin:84px var(--pad) 0;padding:0;font-size:13px;line-height:1.45}
 .lists .H3{margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .lists ul{list-style:none;margin:0;padding:0}
-.lists .sk{grid-column:2/4;max-width:360px}
-.lists .sk li+li{margin-top:8px}
 /* closing + footer */
 .close{text-align:center;padding:19vh var(--pad) 10vh}
 .close nav{margin-top:14px;display:flex;gap:14px;justify-content:center;font-size:13px;letter-spacing:.02em}
@@ -74,7 +64,7 @@ footer ul{list-style:none;margin:0;padding:0;font-size:13px}
 footer li a{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid transparent}
 footer li a:hover{border-color:var(--fg)}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:64px}
-/* work */
+/* projects list */
 .intro{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 var(--pad);margin:clamp(16px,4vw,60px) 0 12vh}
 .intro .big{max-width:560px}
 .intro p{margin:0;max-width:360px;justify-self:start;margin-left:19%;font-size:13px;color:var(--soft);font-weight:300;line-height:1.35}
@@ -95,7 +85,6 @@ footer li a:hover{border-color:var(--fg)}
  .row:hover .s2>span,.row:hover .g>span,.row:focus-visible .s2>span,.row:focus-visible .g>span{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
 }
 .pv{--pvw:clamp(200px,calc(60vw - 525px),428px);position:fixed;left:0;top:0;width:var(--pvw);aspect-ratio:3/2;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s ease;will-change:transform}
-.pv.sm{--pvw:min(21vw,300px)}
 .pv.on{opacity:1}
 .pi{position:absolute;inset:0;display:flex;align-items:end;padding:10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
 /* home */
@@ -120,7 +109,7 @@ footer li a:hover{border-color:var(--fg)}
 .ttl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 var(--pad);margin:28px 0 clamp(32px,5vw,64px)}
 .ttl h1{margin:0;font-size:13px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
 .ttl p{margin:0;max-width:300px;font-size:13px;line-height:1.35;color:var(--soft);font-weight:300;justify-self:start;margin-left:19%}
-/* case: Behance-style canvas — во всю ширину, поля слева и справа = --pad (как у «ДП») */
+/* case: Behance-style canvas */
 .bh{width:100%;max-width:none;margin:0;padding:0 var(--pad)}
 .bh-cv{width:100%;background:var(--cv);display:flex;flex-direction:column;overflow:hidden}
 .bh-cv img,.bh-cv video{display:block;width:100%;height:auto}
@@ -140,13 +129,11 @@ footer li a:hover{border-color:var(--fg)}
 .cr{color:var(--faint)}
 .info .cr{margin-top:8px}
 @media (max-width:760px){
- .s,.row{grid-template-columns:30px 1fr auto}
- .s p{grid-column:2/4;grid-row:2;justify-self:stretch;margin:0;opacity:1;transform:none;max-width:none}
- .s{height:auto;min-height:64px;padding-top:14px;padding-bottom:14px}
- .row .s2{display:none}.row{grid-template-columns:30px 1fr auto}.row .g>span{opacity:1;transform:none}.row .t>span+span{display:none}
+ .row{grid-template-columns:30px 1fr auto}
+ .row .s2{display:none}.row .g>span{opacity:1;transform:none}.row .t>span+span{display:none}
  .intro,.ttl,.hello{grid-template-columns:1fr}.intro p,.ttl p{margin-left:0}.hello p{margin:24px 0 0}
  footer{grid-template-columns:1fr 1fr}footer .nx{grid-column:1/-1}
- .lists{gap:28px}.pv{display:none}.info{grid-template-columns:1fr 1fr}
+ .pv{display:none}.info{grid-template-columns:1fr 1fr}
  .bh-row{grid-template-columns:1fr}
 }
 @media (max-width:760px){
@@ -166,11 +153,9 @@ footer li a:hover{border-color:var(--fg)}
  .hello h1{max-width:none}
  .hello p{max-width:none}
  .portrait{aspect-ratio:4/5;min-height:0}
- .svc{margin-top:72px}
+ .portrait+.intro{margin-top:72px}
  .lists{margin-top:56px;font-size:13px;grid-template-columns:1fr;gap:36px 0}
- .lists .sk{grid-column:auto;max-width:none}
  .row .n,.row .g,.info h5,.close nav{font-size:13px}
- .s p{font-size:13px;line-height:1.35;margin-top:6px}
  .intro{margin-top:12px}
  .close{padding:96px var(--pad) 72px}
  footer ul{font-size:14px}
@@ -191,7 +176,6 @@ footer li a:hover{border-color:var(--fg)}
   <div id="hc"></div>
   <nav id="nav" aria-label="Main">
     <a class="nl" href="#/" data-k="home">Домой</a>
-    <a class="nl" href="#/work" data-k="work">Работы</a>
     <a class="nl" href="#/about" data-k="about">Обо мне</a>
   </nav>
 </header>
@@ -226,16 +210,7 @@ var P=[
  {id:'mlb-the-show',t:'MLB The Show',s:'Coming Soon',g:'Identity',c:['#1d3a8a','#8aa4e8'],be:'',d:'',m:[]},
  {id:'gran-turismo-7',t:'Gran Turismo 7',s:'Coming Soon',g:'Identity',c:['#2a2a2a','#7d7d7d'],be:'',d:'',m:[]}
 ];
-var SVC=[
- /* [title, description, [color1,color2], image URL (optional, e.g. 'img/vision.jpg')] */
- ['Каталоги и многостраничная верстка','Разработка и верстка продуктовых каталогов, работа с большими объемами контента, дизайн-системы и визуальная иерархия.',['#1f3a5f','#6fa8dc'],''],
- ['Брошюры и полиграфический дизайн','Брошюры, буклеты, листовки, рекламные материалы и другая печатная продукция.',['#5b2a86','#e07bd1'],''],
- ['Презентации и визуальные коммуникации','Разработка презентаций, оформление сложной информации, корпоративные и коммерческие материалы.',['#e8201c','#ff7a45'],''],
- ['AI и автоматизация дизайна','Использование AI-инструментов в дизайне, разработка скриптов, автоматизация рутинных процессов и оптимизация верстки.',['#0b6b4f','#7be0a8'],''],
- ['Промышленный и предметный дизайн','Концепции предметов, 3D-моделирование, разработка формы, прототипирование и визуализация продуктов.',['#c9b79c','#6f5f4a'],'']
-];
 var CLIENTS=['Metro C&amp;C','Maytoni','Lightstar','Росагро','Nectarin','Росстат'];
-var SKILLS=['Adobe: InDesign, Illustrator, Photoshop, Acrobat PRO, Premier','Figma, Tilda, Chat GPT, Claud, Gemini, Nano Banano','Autodesk — в процессе изучения'];
 /* how many projects the home page scroll shows */
 var HOME_FEED=3;
 /* шаблон-заглушка кейса, пока m пустой: пропорции пустых блоков */
@@ -254,9 +229,9 @@ function footer(next){
   var n=next||P[0];
   return '<footer><div class="nx"><div><div class="H3">Следующая</div><a href="#/work/'+n.id+'" class="nxn">'+n.t+'</a><span class="nxs">'+n.s+'</span></div>'+
   '<a href="#/work/'+n.id+'" class="thumb" aria-label="Next project: '+n.t+'" style="background:'+grad(n.c)+'"></a></div>'+
-  '<div><h5 class="H3">Меню</h5><ul><li><a href="#/">Домой</a></li><li><a href="#/work">Работы</a></li><li><a href="#/about">Обо мне</a></li></ul></div>'+
+  '<div><h5 class="H3">Меню</h5><ul><li><a href="#/">Домой</a></li><li><a href="#/about">Обо мне</a></li></ul></div>'+
   '<div><h5 class="H3">Контакты</h5><ul><li><a href="https://t.me/Dashalat_art" target="_blank" rel="noopener">Telegram</a></li><li><a href="mailto:Dasha.latysheva.01@mail.ru">Email</a></li></ul></div>'+
-  '<div class="legal"><span>Дарья Патрушева</span><a href="#/work">мои работы</a><span>2025 — 2027</span></div></footer>';
+  '<div class="legal"><span>Дарья Патрушева</span><a href="#/about">мои работы</a><span>2025 — 2027</span></div></footer>';
 }
 function closing(h,links){
   return '<section class="close"><h2 class="big">'+h+'</h2><nav>'+links+'</nav></section>';
@@ -264,25 +239,20 @@ function closing(h,links){
 
 /* ---------- views ---------- */
 function about(){
-  var s=SVC.map(function(v,i){return '<div class="s" tabindex="0" data-s="'+i+'"><span class="n H3">'+two(i+1)+'</span><h2 class="H2">'+NB(v[0])+'</h2><p>'+NB(v[1])+'</p></div>'}).join('');
   var li=function(a){return a.map(function(x){return '<li>'+NB(x)+'</li>'}).join('')};
+  var rows=P.map(function(p,i){var t=NB(p.t);return '<a class="row" href="#/work/'+p.id+'" data-i="'+i+'"><span class="n">'+two(i+1)+'</span><span class="t"><span>'+t+'</span><span aria-hidden="true">'+t+'</span></span><span class="s2"><span>'+p.s+'</span></span><span class="g"><span>'+p.g+'</span></span></a>'}).join('');
   return '<section class="hello"><h1 class="H1" lang="ru">'+NB('Старший графический дизайнер')+'</h1><p class="T" lang="ru">'+NB('Разрабатываю визуальные решения для печатных и цифровых проектов. Специализируюсь на верстке каталогов, полиграфии и презентациях, сочетая функциональность, выразительную типографику и внимание к деталям.')+'</p></section>'+
   '<div class="portrait" role="img" aria-label="Портрет Дарьи Патрушевой"><span>[&nbsp;место для портрета&nbsp;]</span></div>'+
-  '<section class="svc"><span class="H3">Темы</span>'+s+'</section>'+
-  '<div class="lists"><div><h4 class="H3">Клиенты</h4><ul>'+li(CLIENTS)+'</ul></div><div class="sk"><h4 class="H3">Навыки</h4><ul>'+li(SKILLS)+'</ul></div></div>'+
+  '<section class="intro"><h1 class="big" lang="ru">'+NB('Руковожу дизайн-процессами и создаю визуальные решения, объединяя графический дизайн, полиграфию и автоматизацию.')+'</h1><p lang="ru">'+NB('Подборка проектов, демонстрирующих мой подход к графическому дизайну, полиграфии и визуальным коммуникациям — от разработки многостраничных каталогов и презентаций до автоматизации дизайн-процессов и создания предметных концепций.')+'</p></section>'+
+  '<section aria-label="Projects" id="rows">'+rows+'</section>'+
+  '<div class="lists"><div><h4 class="H3">Клиенты</h4><ul>'+li(CLIENTS)+'</ul></div></div>'+
   closing('Открыта для сотрудничества','<a href="mailto:Dasha.latysheva.01@mail.ru">[&nbsp;поработаем?&nbsp;]</a>')+footer();
 }
 function home(){
   var feed=P.slice(0,HOME_FEED).map(function(p,i){return '<a class="pj'+(p.img?' img':'')+'" href="#/work/'+p.id+'" style="background:'+(p.img?'center/cover url('+p.img+')':grad(p.c,150))+'"><span class="pj-n">'+two(i+1)+'</span><span class="pj-t">'+NB(p.t)+'</span><span class="pj-c">'+p.s+'</span><span class="pj-g">'+p.g+'</span></a>'}).join('');
-  return '<section class="hm-top"><a class="hm-card" href="#/work" aria-label="Мои работы"><span class="hm-thumb" id="hmThumb"></span><span class="hm-cc"><span>Мои работы</span><span class="H3">[&nbsp;<span class="hm-num" id="hmNum"><span>01</span></span>&nbsp;]</span></span></a>'+
+  return '<section class="hm-top"><a class="hm-card" href="#/about" aria-label="Мои работы"><span class="hm-thumb" id="hmThumb"></span><span class="hm-cc"><span>Мои работы</span><span class="H3">[&nbsp;<span class="hm-num" id="hmNum"><span>01</span></span>&nbsp;]</span></span></a>'+
   '<h1 class="hm-lead" lang="ru">'+NB('Старший графический дизайнер,')+' <span>'+NB('разрабатываю визуальные решения для печатных и цифровых проектов')+'</span></h1></section>'+
   '<section class="hm-feed" aria-label="Работы">'+feed+'</section>'+
-  closing('Открыта для сотрудничества','<a href="#/work">Работы</a><a href="#/about">Обо мне</a>')+footer();
-}
-function work(){
-  var rows=P.map(function(p,i){var t=NB(p.t);return '<a class="row" href="#/work/'+p.id+'" data-i="'+i+'"><span class="n">'+two(i+1)+'</span><span class="t"><span>'+t+'</span><span aria-hidden="true">'+t+'</span></span><span class="s2"><span>'+p.s+'</span></span><span class="g"><span>'+p.g+'</span></span></a>'}).join('');
-  return '<section class="intro"><h1 class="big" lang="ru">'+NB('Руковожу дизайн-процессами и создаю визуальные решения, объединяя графический дизайн, полиграфию и автоматизацию.')+'</h1><p lang="ru">'+NB('Подборка проектов, демонстрирующих мой подход к графическому дизайну, полиграфии и визуальным коммуникациям — от разработки многостраничных каталогов и презентаций до автоматизации дизайн-процессов и создания предметных концепций.')+'</p></section>'+
-  '<section aria-label="Projects" id="rows">'+rows+'</section>'+
   closing('Открыта для сотрудничества','<a href="#/about">Обо мне</a>')+footer();
 }
 /* один модуль Behance-канваса */
@@ -321,15 +291,15 @@ function route(){
   clearInterval(cardT);
   var h=(location.hash||'#/').replace(/^#\/?/,'').split('/');
   var k=h[0]||'home',html='',title='Дарья Патрушева',mid='';
-  document.querySelectorAll('#nav .nl').forEach(function(a){a.toggleAttribute('aria-current',a.dataset.k===k)});
+  if(k==='work'&&!h[1]){location.hash='#/about';return}
+  document.querySelectorAll('#nav .nl').forEach(function(a){a.toggleAttribute('aria-current',a.dataset.k===(k==='work'?'about':k))});
   if(k==='home'){html=home();title='Дарья Патрушева — графический дизайнер'}
-  else if(k==='about'){html=about();title='Обо мне — Дарья Патрушева'}
   else if(k==='work'&&h[1]){
     var i=P.findIndex(function(x){return x.id===h[1]});
-    if(i<0){location.hash='#/work';return}
+    if(i<0){location.hash='#/about';return}
     var p=P[i];html=item(p,i)+info(p);title=p.t+' — Дарья Патрушева';
     mid='[\u00A0'+p.t+'\u00A0]';
-  } else {html=work();title='Работы — Дарья Патрушева'}
+  } else {html=about();title='Обо мне — Дарья Патрушева'}
   app.innerHTML=html;document.title=title;window.scrollTo(0,0);
   $('#ht').textContent=mid;
   hc.innerHTML=mid?'<button id="it" aria-expanded="false" aria-controls="info">Информация +</button>':'';
@@ -338,7 +308,7 @@ function route(){
   resetPv();bindRows();
   if(k==='home')startCard();
 }
-var cx=0,cy=0,pon=false,pmode='work',cur=null,hideT=0,lastT=0,cardT=0;
+var cx=0,cy=0,pon=false,cur=null,hideT=0,lastT=0,cardT=0;
 /* small "Мои работы" card: images change by themselves with the same top-down wipe */
 function startCard(){
   var box=$('#hmThumb');if(!box)return;
@@ -364,17 +334,16 @@ var PAD=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('
 function place(snap,dt){
   if(!cur)return;
   var w=pv.offsetWidth,h=pv.offsetHeight,r=cur.getBoundingClientRect();
-  var tx=pmode==='work'?innerWidth*.925-PAD-w:innerWidth*.66-w/2, ty=r.top+r.height/2-h/2;
+  var tx=innerWidth*.925-PAD-w, ty=r.top+r.height/2-h/2;
   if(snap||reduce){cx=tx;cy=ty}else{var k=1-Math.exp(-dt/120);cx+=(tx-cx)*k;cy+=(ty-cy)*k}
   pv.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
 }
 function frame(t){var dt=Math.min(64,t-lastT||16);lastT=t;if(pon)place(false,dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-function showPv(el,c,label,img,mode){
+function showPv(el,c,label,img){
   clearTimeout(hideT);
   var first=!pon;
-  cur=el;pmode=mode;
-  pv.classList.toggle('sm',mode==='about');
+  cur=el;
   if(first)pv.innerHTML='';
   var L=document.createElement('div');L.className='pi';
   L.style.background=img?'center/cover url('+img+')':grad(c,150);
@@ -395,15 +364,13 @@ function hidePv(){
 function resetPv(){clearTimeout(hideT);pv.classList.remove('on');pon=false;cur=null;pv.innerHTML=''}
 function bindRows(){
   if(!canHover)return;
-  var wire=function(r,get,mode){
-    var on=function(){var d=get(r);showPv(r,d.c,d.t,d.img,mode)};
+  document.querySelectorAll('.row').forEach(function(r){
+    var on=function(){var p=P[r.dataset.i];showPv(r,p.c,NB(p.t),p.img)};
     r.addEventListener('mouseenter',on);
     r.addEventListener('mouseleave',hidePv);
     r.addEventListener('focus',function(){if(r.matches(':focus-visible'))on()});
     r.addEventListener('blur',hidePv);
-  };
-  document.querySelectorAll('.row').forEach(function(r){wire(r,function(r){var p=P[r.dataset.i];return{c:p.c,t:NB(p.t),img:p.img}},'work')});
-  document.querySelectorAll('.s').forEach(function(r){wire(r,function(r){var v=SVC[r.dataset.s];return{c:v[2],t:v[0],img:v[3]}},'about')});
+  });
 }
 window.addEventListener('hashchange',route);
 route();
