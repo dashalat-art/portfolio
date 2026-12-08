@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f7f7;--fg:#0c0b0b;--mute:#7e7e7e;--faint:#b9b9b9;--line:#d9d9d9;--accent:#7b00ff;--soft:#9f9f9f;--cv:#ffffff;--cvph:#ececec;
---f:"Commissioner",system-ui,"Helvetica Neue",Arial,sans-serif;--pad:26px;
+--f:"Commissioner",system-ui,"Helvetica Neue",Arial,sans-serif;--pad:26px;--gap:5pt;
 --H1:clamp(44px,6.4vw,70px);--H2:max(13px,calc(var(--H1) / 2));--H3:13px;--T:13px;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--fg:#f2f2f2;--mute:#8d8d8d;--faint:#4a4a4a;--line:#2b2b2b;--cv:#191919;--cvph:#222}}
@@ -109,11 +109,13 @@ footer li a:hover{border-color:var(--fg)}
 .ttl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 var(--pad);margin:28px 0 clamp(32px,5vw,64px)}
 .ttl h1{margin:0;font-size:13px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
 .ttl p{margin:0;max-width:300px;font-size:13px;line-height:1.35;color:var(--soft);font-weight:300;justify-self:start;margin-left:19%}
-/* case: Behance-style canvas */
+/* case: Behance-style canvas — от края до края фрейма, между блоками 5 pt */
 .bh{width:100%;max-width:none;margin:0;padding:0 var(--pad)}
-.bh-cv{width:100%;background:var(--cv);display:flex;flex-direction:column;overflow:hidden}
+.bh-cv{width:100%;background:var(--cv);display:flex;flex-direction:column;gap:var(--gap);overflow:hidden}
 .bh-cv img,.bh-cv video{display:block;width:100%;height:auto}
-.bh-row{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:0}
+.bh-row{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:var(--gap)}
+.bh-vid{position:relative;width:100%;background:#000}
+.bh-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bh-txt{padding:clamp(48px,8vw,120px) var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .bh-txt h2{margin:0;font-weight:500;font-size:clamp(22px,2.6vw,40px);line-height:1.05;letter-spacing:-.03em;max-width:760px;text-wrap:balance}
 .bh-txt p{margin:0;max-width:640px;font-size:15px;line-height:1.5;font-weight:300;color:var(--soft);text-wrap:pretty}
@@ -134,7 +136,6 @@ footer li a:hover{border-color:var(--fg)}
  .intro,.ttl,.hello{grid-template-columns:1fr}.intro p,.ttl p{margin-left:0}.hello p{margin:24px 0 0}
  footer{grid-template-columns:1fr 1fr}footer .nx{grid-column:1/-1}
  .pv{display:none}.info{grid-template-columns:1fr 1fr}
- .bh-row{grid-template-columns:1fr}
 }
 @media (max-width:760px){
  .hm-card{width:56vw}
@@ -186,20 +187,40 @@ footer li a:hover{border-color:var(--fg)}
 /* ---------- content ---------- */
 /*
   img: обложка проекта для главной/списка, например img:'brochure_cover.jpg'
-  be:  ссылка на кейс на Behance (необязательно), например be:'https://www.behance.net/gallery/...'
+  be:  ссылка на кейс на Behance (необязательно)
   d:   короткое описание кейса под заголовком (необязательно)
-  m:   МОДУЛИ КЕЙСА в стиле Behance — просто список, сверху вниз:
-       'img/case/01.jpg'                      — картинка на всю ширину
-       ['img/case/02.jpg','img/case/03.jpg']  — две картинки в ряд (можно 3 и 4)
-       {t:'Заголовок',p:'Текст абзаца'}       — текстовый блок по центру
-       {v:'video/case.mp4'}                   — видео на всю ширину
-       {ph:'16/9'}                            — пустая заглушка (пропорция по желанию)
-  Если m не заполнен — на странице кейса показывается шаблон с заглушками.
+  m:   МОДУЛИ КЕЙСА в стиле Behance — список сверху вниз, между блоками 5 pt:
+       'img/case/01.jpg'                              — картинка от края до края
+       {i:'img/01.jpg',w:3050,h:1954}                 — картинка с размерами (без «прыжков» при загрузке)
+       ['img/02.jpg','img/03.jpg']                    — несколько картинок в ряд (строки или {i,w,h})
+       {t:'Заголовок',p:'Текст абзаца'}               — текстовый блок по центру
+       {v:'video/case.mp4'}                           — своё видео
+       {vm:'https://vimeo.com/…/1253297697',ar:'16/9'} — видео Vimeo (ссылка или номер), ar — пропорция
+       {ph:'16/9'}                                    — пустая заглушка
+  Если m не заполнен — показывается шаблон с заглушками.
 */
+/* Картинки брошюр лежат рядом с index.html. Если у них не .jpg — поменяйте расширение здесь: */
+var BEXT='.jpg';
+var BR=function(name,w,h){return {i:name+BEXT,w:w,h:h}};
 var P=[
  {id:'maytoni-interior',t:'Верстка каталога Maytoni Interior',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#e8201c','#ff7a45'],be:'',d:'',m:[]},
  {id:'freya-presentation',t:'Презентация Freya',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ DIGITAL ]',c:['#3a3f46','#9aa3ad'],be:'',d:'',m:[]},
- {id:'maytoni-brochures',t:'Системы брошюр Maytoni Group',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#5b8fd6','#c7d9f2'],img:'brochure_cover.jpg',be:'',d:'',m:[]},
+ {id:'maytoni-brochures',t:'Системы брошюр Maytoni Group',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#5b8fd6','#c7d9f2'],img:'brochure_cover.jpg',be:'',d:'',m:[
+  BR('1_brochure',3050,1954),
+  BR('2_brochure',3000,1159),
+  {vm:'https://vimeo.com/reviews/b5e2c75a-3eaa-476e-a0f1-0cf80a4d11a8/videos/1253297697',ar:'16/9'},
+  BR('4_brochure',2800,1580),
+  BR('5_brochure',2800,1596),
+  BR('6_brochure',2800,1888),
+  BR('7_brochure',5600,2660),
+  BR('8_brochure',2800,1792),
+  [BR('9_brochure',2764,3736),BR('9_1_brochure',2764,3736)],
+  BR('10_brochure',2800,1300),
+  BR('11_brochure',5600,1116),
+  BR('12_brochure',2800,2726),
+  BR('13_brochure',5600,728),
+  BR('14_brochure',2800,1826)
+ ]},
  {id:'voltega-catalog',t:'Верстка каталога Voltega',s:'© Maytoni Group | design by Daria Patrusheva | 2026',g:'[ PRINT ]',c:['#f05537','#ffb199'],be:'',d:'',m:[]},
  {id:'xmas-toy-3d',t:'3D модель елочной игрушки',s:'© Daria Patrusheva | 2026',g:'[ 3D ]',c:['#00d632','#0b3d1c'],be:'',d:'',m:[]},
  {id:'sport-club-identity',t:'Фирменный стиль спорт клуба',s:'© Алёна Берегова | design by Daria Patrusheva | 2025',g:'[ BASE ]',c:['#c9b79c','#6f5f4a'],be:'',d:'',m:[]},
@@ -255,13 +276,24 @@ function home(){
   '<section class="hm-feed" aria-label="Работы">'+feed+'</section>'+
   closing('Открыта для сотрудничества','<a href="#/about">Обо мне</a>')+footer();
 }
+/* картинка: строка или {i,w,h} */
+function pic(x,first){
+  if(!x)return '<div class="bh-ph" style="--ar:4/3">[&nbsp;картинка&nbsp;]</div>';
+  var src=typeof x==='string'?x:x.i;
+  var dim=(typeof x==='object'&&x.w&&x.h)?' width="'+x.w+'" height="'+x.h+'"':'';
+  return '<img src="'+esc(src)+'"'+dim+' alt="" loading="'+(first?'eager':'lazy')+'" decoding="async">';
+}
+function vimeoId(s){var m=/videos\/(\d+)/.exec(s)||/(\d{6,})/.exec(s);return m?m[1]:''}
 /* один модуль Behance-канваса */
-function mod(m){
-  if(typeof m==='string')return '<img src="'+esc(m)+'" alt="" loading="lazy" decoding="async">';
+function mod(m,k){
+  if(typeof m==='string')return pic(m,k===0);
   if(Array.isArray(m)){
-    return '<div class="bh-row" style="--cols:'+m.length+'">'+m.map(function(x){
-      return x?'<img src="'+esc(x)+'" alt="" loading="lazy" decoding="async">':'<div class="bh-ph" style="--ar:4/3">[&nbsp;картинка&nbsp;]</div>';
-    }).join('')+'</div>';
+    return '<div class="bh-row" style="--cols:'+m.length+'">'+m.map(function(x){return pic(x)}).join('')+'</div>';
+  }
+  if(m&&m.i)return pic(m,k===0);
+  if(m&&m.vm){
+    var id=vimeoId(m.vm);
+    return '<div class="bh-vid" style="aspect-ratio:'+esc(m.ar||'16/9')+'"><iframe src="https://player.vimeo.com/video/'+id+'?dnt=1&title=0&byline=0&portrait=0" title="Видео" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
   }
   if(m&&m.v)return '<video src="'+esc(m.v)+'" controls playsinline preload="metadata"></video>';
   if(m&&(m.t||m.p))return '<div class="bh-txt">'+(m.t?'<h2>'+NB(m.t)+'</h2>':'')+(m.p?'<p>'+NB(m.p)+'</p>':'')+'</div>';
